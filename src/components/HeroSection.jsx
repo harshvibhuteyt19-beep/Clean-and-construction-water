@@ -56,45 +56,14 @@ export function HeroSection({ onOpenOrder, onOpenPartner }) {
               <div className="w-[84%] h-[84%] rounded-full bg-[#DCE9EB]/75 flex items-center justify-center">
                 {/* Inner Concentric Ring */}
                 <div className="w-[70%] h-[70%] rounded-full bg-[#C4DFE3]/80 flex items-center justify-center shadow-inner">
-                  {/* Center Water Droplet Graphic */}
-                  <svg
-                    className="w-24 h-30 sm:w-36 sm:h-44 drop-shadow-[0_14px_24px_rgba(14,135,165,0.22)]"
-                    viewBox="0 0 120 156"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-label="Verified water droplet seal"
-                  >
-                    <path
-                      d="M60 4C60 4 8 64.5 8 99.5C8 128.495 31.2812 152 60 152C88.7188 152 112 128.495 112 99.5C112 64.5 60 4 60 4Z"
-                      fill="url(#hero-droplet-gradient)"
+                  {/* Official Trace Water Emblem */}
+                  <div className="w-28 h-28 sm:w-40 sm:h-40 rounded-full bg-white/95 shadow-[0_14px_30px_rgba(14,135,165,0.18)] flex items-center justify-center p-4 sm:p-5">
+                    <img
+                      src="/images/tw-logo.png"
+                      alt="Trace Water official emblem"
+                      className="w-full h-full object-contain"
                     />
-                    <path
-                      d="M36 96C36 112 46 125 60 128"
-                      stroke="rgba(255,255,255,0.45)"
-                      strokeWidth="5"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M44 96L55.5 107.5L78 82"
-                      stroke="white"
-                      strokeWidth="7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <defs>
-                      <linearGradient
-                        id="hero-droplet-gradient"
-                        x1="60"
-                        y1="4"
-                        x2="60"
-                        y2="152"
-                        gradientUnits="userSpaceOnUse"
-                      >
-                        <stop stopColor="#4BC3DC" />
-                        <stop offset="1" stopColor="#0E87A5" />
-                      </linearGradient>
-                    </defs>
-                  </svg>
+                  </div>
                 </div>
               </div>
 

@@ -1,0 +1,220 @@
+export const WATER_TYPE_CHOICES = [
+  { id: 'sewage', label: 'Sewage treated water (₹0.02/L)' },
+  { id: 'fresh', label: 'Fresh water (₹0.20/L)' },
+];
+
+export const QTY_DROPDOWN_OPTIONS = [
+  { liters: 5000, label: '5,000 Liters (5 KL)' },
+  { liters: 10000, label: '10,000 Liters (10 KL)' },
+  { liters: 15000, label: '15,000 Liters (15 KL)' },
+  { liters: 20000, label: '20,000 Liters (20 KL)' },
+  { liters: 30000, label: '30,000 Liters (30 KL)' },
+  { liters: 40000, label: '40,000 Liters (40 KL)' },
+  { liters: 50000, label: '50,000 Liters (50 KL)' },
+  { liters: 100000, label: '1,00,000 Liters (100 KL)' },
+];
+
+export const SOURCE_TYPES = [
+  'STP Plant',
+  'Municipal Hydrant',
+  'Authorized Filling Station',
+  'Private Reservoir / Borewell',
+];
+
+export const SOURCE_LOCATIONS = [
+  'Thane Kolshet STP Hub',
+  'Turbhe MIDC Hydrant',
+  'Ghodbunder Road Station',
+  'Andheri East Marol Bay',
+  'Taloja Phase-II Terminal',
+];
+
+export const PAYMENT_TIMEOUT_MS = 5 * 60 * 1000; // 5 minutes
+
+export function formatRemaining(ms) {
+  const totalSec = Math.max(0, Math.floor(ms / 1000));
+  const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+  const secs = String(totalSec % 60).padStart(2, '0');
+  return `${mins}:${secs}`;
+}
+
+export const VTMS_TANKERS = [
+  {
+    id: 'vtms-1',
+    vehicleNumber: 'MH-04-JK-4821',
+    vendor: 'WheelsEye VTMS',
+    capacityLiters: 10000,
+    waterType: 'sewage',
+    driverName: 'Ramesh Pawar',
+    lat: '19.2314',
+    lng: '72.9781',
+    status: 'Available',
+  },
+  {
+    id: 'vtms-2',
+    vehicleNumber: 'MH-04-DK-9104',
+    vendor: 'LocoNav VTMS',
+    capacityLiters: 20000,
+    waterType: 'sewage',
+    driverName: 'Suresh Yadav',
+    lat: '19.2183',
+    lng: '72.9781',
+    status: 'Available',
+  },
+  {
+    id: 'vtms-3',
+    vehicleNumber: 'MH-43-BP-3319',
+    vendor: 'FleetTrack VTMS',
+    capacityLiters: 10000,
+    waterType: 'fresh',
+    driverName: 'Vikram Shinde',
+    lat: '19.0728',
+    lng: '73.0169',
+    status: 'Available',
+  },
+  {
+    id: 'vtms-4',
+    vehicleNumber: 'MH-02-EQ-7740',
+    vendor: 'WheelsEye VTMS',
+    capacityLiters: 20000,
+    waterType: 'fresh',
+    driverName: 'Manoj Patil',
+    lat: '19.1136',
+    lng: '72.8697',
+    status: 'Available',
+  },
+  {
+    id: 'vtms-5',
+    vehicleNumber: 'MH-04-GM-5502',
+    vendor: 'LocoNav VTMS',
+    capacityLiters: 15000,
+    waterType: 'sewage',
+    driverName: 'Anil Jadhav',
+    lat: '19.2602',
+    lng: '72.9675',
+    status: 'Available',
+  },
+];
+
+export const DEFAULT_ACCOUNTS = {
+  society: {
+    role: 'society',
+    name: 'Hiranandani Meadows CHS',
+    address: 'Pokhran Road No. 2, Thane West, 400610',
+    lat: '19.2241',
+    lng: '72.9688',
+    email: 'admin@hiranandanimeadows.in',
+    phone: '+91 98201 44510',
+    contactName: 'Rajesh Kulkarni',
+    contactPhone: '+91 98201 44510',
+  },
+  transporter: {
+    role: 'transporter',
+    name: 'Sahyadri Tanker Logistics',
+    address: 'Wagle Industrial Estate, Thane West, 400604',
+    lat: '19.1973',
+    lng: '72.9502',
+    email: 'dispatch@sahyadritankers.in',
+    phone: '+91 98190 77234',
+    contactName: 'Prakash More',
+    contactPhone: '+91 98190 77234',
+    vtmsVendor: 'WheelsEye VTMS',
+    fleetCount: '12 Segregated Tankers',
+  },
+  bulk_generator: {
+    role: 'bulk_generator',
+    name: 'Lodha Infra & STP Hub',
+    address: 'Kolshet Road Sector 4, Thane West, 400607',
+    lat: '19.2356',
+    lng: '72.9891',
+    email: 'waterops@lodhainfra.in',
+    phone: '+91 98212 66091',
+    contactName: 'Sneha Deshmukh',
+    contactPhone: '+91 98212 66091',
+    category: 'Builder & Tertiary STP Plant',
+    dailyCapacityLiters: '250000',
+    mpcbConsentId: 'MPCB-RO-THN-2026-084',
+  },
+};
+
+export const INITIAL_COLLECTION_REQUESTS = [
+  {
+    id: 'CR-2026-1041',
+    requesterName: 'Hiranandani Meadows CHS',
+    requesterRole: 'society',
+    totalQtyLiters: 20000,
+    waterType: 'sewage',
+    vehicles: [
+      { vehicleNumber: 'MH-04-DK-9104', vendor: 'LocoNav VTMS', capacityLiters: 20000 },
+    ],
+    vehicleNumber: 'MH-04-DK-9104',
+    vtmsVendor: 'LocoNav VTMS',
+    siteLat: '19.2241',
+    siteLng: '72.9688',
+    description: 'Landscaping and cooling tower make-up water for Tower B & C.',
+    sourceType: 'STP Plant',
+    sourceLocation: 'Thane Kolshet STP Hub',
+    deliveryStatus: 'In Transit',
+    sealId: 'SEAL-TW-8821',
+    batchLabId: 'TW-408-MMR-2026',
+    amountInr: 2702,
+    paymentStatus: 'Paid',
+    paymentMethod: 'Razorpay UPI (hiranandani@okicici)',
+    transactionId: 'pay_TW901442',
+    paymentExpiresAt: null,
+    createdAt: '04 Dec 2026, 09:30 AM',
+  },
+  {
+    id: 'CR-2026-1042',
+    requesterName: 'Hiranandani Meadows CHS',
+    requesterRole: 'society',
+    totalQtyLiters: 20000,
+    waterType: 'fresh',
+    vehicles: [
+      { vehicleNumber: 'MH-43-BP-3319', vendor: 'FleetTrack VTMS', capacityLiters: 10000 },
+      { vehicleNumber: 'MH-02-EQ-7740', vendor: 'WheelsEye VTMS', capacityLiters: 20000 },
+    ],
+    vehicleNumber: 'MH-43-BP-3319, MH-02-EQ-7740',
+    vtmsVendor: 'FleetTrack VTMS',
+    siteLat: '19.2241',
+    siteLng: '72.9688',
+    description: 'Potable overhead tank top-up during municipal maintenance window.',
+    sourceType: 'Municipal Hydrant',
+    sourceLocation: 'Turbhe MIDC Hydrant',
+    deliveryStatus: 'Pending',
+    sealId: '',
+    batchLabId: 'TW-411-MMR-2026',
+    amountInr: 6950,
+    paymentStatus: 'Paid',
+    paymentMethod: 'Razorpay NetBanking',
+    transactionId: 'pay_TW901887',
+    paymentExpiresAt: null,
+    createdAt: '04 Dec 2026, 11:15 AM',
+  },
+  {
+    id: 'CR-2026-1043',
+    requesterName: 'Hiranandani Meadows CHS',
+    requesterRole: 'society',
+    totalQtyLiters: 10000,
+    waterType: 'sewage',
+    vehicles: [
+      { vehicleNumber: 'MH-04-JK-4821', vendor: 'WheelsEye VTMS', capacityLiters: 10000 },
+    ],
+    vehicleNumber: 'MH-04-JK-4821',
+    vtmsVendor: 'WheelsEye VTMS',
+    siteLat: '19.2241',
+    siteLng: '72.9688',
+    description: 'Garden irrigation & STP reserve replenishment.',
+    sourceType: 'Authorized Filling Station',
+    sourceLocation: 'Ghodbunder Road Station',
+    deliveryStatus: 'Delivered',
+    sealId: 'SEAL-TW-8790',
+    batchLabId: 'TW-405-MMR-2026',
+    amountInr: 1947,
+    paymentStatus: 'Paid',
+    paymentMethod: 'Razorpay Card',
+    transactionId: 'pay_TW880129',
+    paymentExpiresAt: null,
+    createdAt: '03 Dec 2026, 04:20 PM',
+  },
+];

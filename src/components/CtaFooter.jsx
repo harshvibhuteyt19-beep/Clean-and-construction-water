@@ -42,9 +42,17 @@ export function CtaFooter({
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-7 sm:gap-8 text-xs sm:text-[13px]">
             {/* Col 1: Brand */}
-            <div className="col-span-2 sm:col-span-1 space-y-2 min-w-0">
-              <div className="font-extrabold text-white text-sm">
-                Trace Water
+            <div className="col-span-2 sm:col-span-1 space-y-2.5 min-w-0">
+              <div className="inline-flex items-center gap-2 bg-white rounded-xl px-2.5 py-1.5">
+                <img
+                  src="/images/tw-mark.png"
+                  alt="Trace Water logo"
+                  className="h-6 w-auto object-contain"
+                />
+                <span className="font-extrabold text-sm">
+                  <span className="text-[#0D2C37]">Trace</span>
+                  <span className="text-[#1B98B8]">Water</span>
+                </span>
               </div>
               <p className="text-[#8FAAB3] leading-relaxed">
                 Bulk water sourcing and logistics for Mumbai and Thane.

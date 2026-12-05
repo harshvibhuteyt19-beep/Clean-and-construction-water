@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 
-export function Navbar({ onOpenOrder }) {
+export function Navbar({ onOpenOrder, onOpenPortal, activePortalUser }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
@@ -17,41 +17,14 @@ export function Navbar({ onOpenOrder }) {
       <div className="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
         {/* Brand Logo */}
         <a href="#top" className="flex items-center gap-2 shrink-0 min-w-0">
-          <svg
-            width="20"
-            height="24"
-            viewBox="0 0 24 30"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-            className="shrink-0"
-          >
-            <path
-              d="M12 1.5C12 1.5 2 13.2 2 19.8C2 25.1574 6.47715 29.5 12 29.5C17.5228 29.5 22 25.1574 22 19.8C22 13.2 12 1.5 12 1.5Z"
-              fill="url(#nav-droplet-grad)"
-            />
-            <path
-              d="M7.5 19.5C7.5 22.3 9.5 24.4 12.2 24.7"
-              stroke="white"
-              strokeWidth="1.9"
-              strokeLinecap="round"
-            />
-            <defs>
-              <linearGradient
-                id="nav-droplet-grad"
-                x1="12"
-                y1="1.5"
-                x2="12"
-                y2="29.5"
-                gradientUnits="userSpaceOnUse"
-              >
-                <stop stopColor="#35B8D4" />
-                <stop offset="1" stopColor="#0E87A5" />
-              </linearGradient>
-            </defs>
-          </svg>
-          <span className="text-base sm:text-[17px] font-extrabold text-[#0D2C37] tracking-tight truncate">
-            Trace Water
+          <img
+            src="/images/tw-mark.png"
+            alt="Trace Water logo"
+            className="h-8 sm:h-9 w-auto object-contain shrink-0"
+          />
+          <span className="text-base sm:text-[18px] font-extrabold tracking-tight truncate">
+            <span className="text-[#0D2C37]">Trace</span>
+            <span className="text-[#1B98B8]">Water</span>
           </span>
         </a>
 
@@ -68,8 +41,15 @@ export function Navbar({ onOpenOrder }) {
           ))}
         </nav>
 
-        {/* Desktop Right CTA */}
-        <div className="hidden lg:flex items-center shrink-0">
+        {/* Desktop Right CTAs */}
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={() => onOpenPortal('society')}
+            className="rounded-full border border-[#0D2C37] text-[#0D2C37] hover:bg-white text-[13px] font-semibold px-4 py-2 transition-colors cursor-pointer"
+          >
+            {activePortalUser ? `${activePortalUser.name.split(/\s+/)[0]} Dashboard` : 'Sign in'}
+          </button>
           <button
             type="button"
             onClick={() => onOpenOrder()}
@@ -81,6 +61,13 @@ export function Navbar({ onOpenOrder }) {
 
         {/* Mobile Actions */}
         <div className="flex lg:hidden items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => onOpenPortal('society')}
+            className="rounded-full border border-[#0D2C37] text-[#0D2C37] bg-white text-xs font-semibold px-3 py-1.5 transition-colors cursor-pointer whitespace-nowrap"
+          >
+            {activePortalUser ? 'Dashboard' : 'Sign in'}
+          </button>
           <button
             type="button"
             onClick={() => onOpenOrder()}
@@ -116,7 +103,17 @@ export function Navbar({ onOpenOrder }) {
               {item.label}
             </a>
           ))}
-          <div className="pt-2 border-t border-[#EAF1F2]">
+          <div className="pt-2 border-t border-[#EAF1F2] space-y-2">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenPortal('society');
+              }}
+              className="w-full rounded-full border border-[#0D2C37] text-[#0D2C37] text-xs font-semibold py-2.5 text-center"
+            >
+              {activePortalUser ? 'Open Role Dashboard' : 'Register / Login (Society, Transporter, Bulk)'}
+            </button>
             <button
               type="button"
               onClick={() => {
